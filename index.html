@@ -102,10 +102,42 @@ function box(color,w,h,d){
  mesh.scale.set(w,h,d);return mesh;
 }
 function spawnAnimal(x,z,hostile,kind){
- kind=kind||(hostile?'mossling':['sheep','cow','pig'][Math.floor(Math.random()*3)]);const mesh=new THREE.Group();
- const color=kind==='sheep'?0xe8e2d4:kind==='cow'?0x6c4936:kind==='pig'?0xd88286:0x54476f;
- const body=box(color,.75,.54,1);mesh.add(body);
- const head=box(hostile?0xff9157:kind==='cow'?0xdbc5a4:color,.44,.42,.45);head.position.set(0,.27,-.49);mesh.add(head);
+ kind=kind||(hostile?'mossling':['sheep','cow','pig','chicken'][Math.floor(Math.random()*4)]);const mesh=new THREE.Group();
+ const color=kind==='sheep'?0xe8e2d4:kind==='cow'?0x6c4936:kind==='pig'?0xd88286:kind==='chicken'?0xf1eee2:0x54476f;
+ const part=(color,w,h,d,x,y,z)=>{const m=box(color,w,h,d);m.position.set(x,y,z);mesh.add(m);return m};
+ if(kind==='chicken'){
+  part(0xf1eee2,.48,.48,.62,0,0,0);
+  part(0xf8f5ec,.34,.34,.34,0,.3,-.34);
+  part(0xe5ad35,.17,.12,.22,0,.23,-.61);
+  part(0xc83c36,.09,.16,.1,0,.53,-.34);
+  for(const side of [-1,1]){
+   part(0xffffff,.09,.1,.035,side*.105,.34,-.51);
+   part(0x202020,.045,.06,.025,side*.105,.34,-.535);
+   part(0xe5ad35,.1,.2,.1,side*.13,-.31,0);
+   part(0xffffff,.18,.28,.16,side*.28,.04,.02);
+  }
+ }else{
+  const bodyColor=kind==='sheep'?0xe8e2d4:kind==='cow'?0x6c4936:kind==='pig'?0xd88286:0x54476f;
+  part(bodyColor,.75,.54,1,0,0,0);
+  const headColor=hostile?0xff9157:kind==='cow'?0xdbc5a4:kind==='sheep'?0xf4efe5:kind==='pig'?0xe79094:bodyColor;
+  part(headColor,.44,.42,.45,0,.27,-.49);
+  for(const side of [-1,1]){
+   part(0xffffff,.1,.12,.035,side*.12,.34,-.726);
+   part(0x202020,.045,.07,.022,side*.12,.34,-.749);
+  }
+  if(kind==='pig'){
+   part(0xf3a2a3,.24,.17,.12,0,.2,-.79);
+   for(const side of [-1,1])part(0x754b4b,.035,.07,.018,side*.065,.2,-.855);
+  }else if(kind==='cow'){
+   part(0xf2eee5,.14,.16,.16,-.22,.52,-.4);part(0xf2eee5,.14,.16,.16,.22,.52,-.4);
+   part(0xeee5d4,.12,.16,.12,-.28,.44,-.48);part(0xeee5d4,.12,.16,.12,.28,.44,-.48);
+   part(0xf0e5d2,.3,.1,.025,0,.03,-.505);
+   part(0x382b25,.18,.15,.02,-.2,-.12,-.506);part(0xf1e8d6,.16,.13,.02,.23,-.13,-.506);
+  }else if(kind==='sheep'){
+   for(const side of [-1,1])part(0xd0c8b9,.14,.2,.14,side*.28,.36,-.45);
+   for(const [x,z] of [[-.32,.2],[.32,.2],[-.3,-.1],[.3,-.1]])part(0xf7f2e8,.28,.28,.3,x,.2,z);
+  }
+ }
  scene.add(mesh);mesh.position.set(x,height(Math.round(x),Math.round(z))+.85,z);
  animals.push({mesh,hostile,kind,angle:Math.random()*6,cool:0,hits:0,knockX:0,knockZ:0,knockY:0,ragdoll:0});
 }
