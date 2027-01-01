@@ -1,6 +1,6 @@
 # NEINKRAFT
 
-A freshly rebuilt, browser-playable voxel survival sandbox. Open `index.html` directly or serve this repository with GitHub Pages.
+A browser-playable 3D voxel survival sandbox built with Three.js. The procedural world is bounded to 1,000 × 1,000 blocks, centered on the starting area, and streams terrain around the player.
 
 ## Controls
 
@@ -13,6 +13,6 @@ A freshly rebuilt, browser-playable voxel survival sandbox. Open `index.html` di
 
 ## Included systems
 
-Procedural seeded terrain and biomes; mining with block drops; empty 8-slot hotbar; inventory; shaped crafting recipes; tools; survival health and hunger; jump and solid-block collisions; hostile mobs and animals; village traders and emerald trades; flowers, caves, ore, and structures; portals; horse and wolf interactions; fishing and boats; redstone-style switches; save slots; character pixel painting; options and remappable keys; pause, death, restart, and main-menu flows.
+Procedural seeded terrain and biomes; textured voxel blocks; 8-slot hotbar; mining and spinning block drops; inventory and shaped crafting; tools; health and hunger; jumping and solid-block collision; hostile mobs and modeled livestock; villagers with emerald trades; flowers, caves, ores, and structures; portals; horse and wolf interactions; fishing and boats; redstone-style switches; save slots; character pixel painting; options and remappable keys; pause, death, restart, and main-menu flows. Villagers and animals use multi-part 3D block models, and chickens, pigs, sheep, cows, and horses drop meat when defeated. Sheep also drop wool and cows leather.
 
 World data and paint are saved in local browser storage.
