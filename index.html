@@ -129,7 +129,7 @@ function updateChunkStreaming(){const cx=Math.floor(player.x/CHUNK_SIZE),cz=Math
 function generateWorld(seed){resetField();worldSeed=seed||1;for(const light of blockLights.values())scene.remove(light);blockLights.clear();for(const block of blocks.values())scene.remove(block);blocks.clear();chunkBlocks.clear();generatedChunks.clear();for(const drop of drops){scene.remove(drop);drop.geometry.dispose()}drops.length=0;for(const decor of worldDecor)scene.remove(decor);worldDecor.length=0;worldDecorByChunk.clear();lastStreamChunk='';const priorApplying=applying;applying=true;for(let cx=-CHUNK_RADIUS;cx<=CHUNK_RADIUS;cx++)for(let cz=-CHUNK_RADIUS;cz<=CHUNK_RADIUS;cz++)generateChunk(cx,cz);applying=priorApplying;terrainDirty=true}
 
 const $=id=>document.getElementById(id);
-let lastFoodTick=0;let tracking=false, activeRun=false, changes={}, fields={}, stores={}, animals=[], clock=0, hunger=20, food=2, seeds=3, tick=0, mapOpen=false,activeTrader=null;
+let lastFoodTick=0;let tracking=false, activeRun=false, changes={}, fields={}, stores={}, animals=[], clock=0, hunger=20, food=2, seeds=3, tick=0, mapOpen=false,mapKnown=new Set(),activeTrader=null;
 let peer, guest=false, links=[], avatars=new Map(), applying=false, seedAtJoin;let raining=false,weatherCycle=-1;let poweredSwitches=new Set(),dimensionCache={},originWorldSeed=1,respawnPoint={x:0,y:8,z:0},lastChestKey='';
 const roomLabel=$('roomStatus');
 function biomeAt(x,z){
